@@ -31,6 +31,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta name="generator" content={Astro.generator} />
+    {/* Statistiques de visite sans cookie, seulement sur le site publié. */}
+    {import.meta.env.PROD && (
+      <script is:inline async data-goatcounter="https://benji07.goatcounter.com/count" src="https://gc.zgo.at/count.js" />
+    )}
     <link
       rel="alternate"
       type="application/rss+xml"
